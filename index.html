@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Бриф — ElectroEstate Rebranding | rtemdesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --accent: #FF6A28;
+  --accent-bg: #FFF3ED;
+  --accent-border: rgba(255,106,40,0.2);
+  --black: #0A0A0A;
+  --gray-900: #111111;
+  --gray-700: #3A3A3A;
+  --gray-500: #6B6B6B;
+  --gray-400: #999999;
+  --gray-300: #C8C8C8;
+  --gray-100: #F5F5F5;
+  --gray-50: #FAFAFA;
+  --white: #FFFFFF;
+  --border: #E8E8E8;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+}
+
+html { font-size: 16px; scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--gray-50);
+  color: var(--gray-900);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* PROGRESS */
+.progress-bar {
+  position: fixed; top: 0; left: 0;
+  height: 2px; background: var(--accent);
+  width: 0%; transition: width 0.15s; z-index: 1000;
+}
+
+/* COVER */
+.cover {
+  background: var(--black);
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  justify-content: space-between;
+  padding: 48px 64px;
+  position: relative; overflow: hidden;
+}
+.cover::after {
+  content: '';
+  position: absolute; top: -200px; right: -200px;
+  width: 600px; height: 600px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,106,40,0.12) 0%, transparent 65%);
+  pointer-events: none;
+}
+.cover-top {
+  display: flex; justify-content: space-between; align-items: center;
+}
+.brand {
+  display: flex; align-items: center; gap: 10px;
+}
+.brand-icon {
+  width: 34px; height: 34px;
+  background: var(--accent); border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+}
+.brand-icon svg { width: 16px; height: 16px; }
+.brand-name {
+  font-size: 14px; font-weight: 600;
+  color: var(--white); letter-spacing: 0.02em;
+}
+.cover-pill {
+  font-size: 11px; font-weight: 500;
+  color: var(--accent);
+  background: rgba(255,106,40,0.1);
+  border: 1px solid rgba(255,106,40,0.2);
+  padding: 5px 14px; border-radius: 100px;
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+.cover-body {
+  padding: 80px 0 60px;
+}
+.cover-eyebrow {
+  font-size: 12px; font-weight: 500;
+  color: #555; letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 20px;
+}
+.cover-h1 {
+  font-size: clamp(40px, 6vw, 68px);
+  font-weight: 300; color: var(--white);
+  line-height: 1.08; letter-spacing: -0.025em;
+  margin-bottom: 20px;
+}
+.cover-h1 strong { font-weight: 600; color: var(--accent); }
+.cover-desc {
+  font-size: 17px; font-weight: 300;
+  color: #555; max-width: 480px; line-height: 1.65;
+}
+.cover-footer {
+  display: flex; justify-content: space-between; align-items: flex-end;
+}
+.cover-meta { display: flex; gap: 40px; }
+.meta-item {}
+.meta-label {
+  font-size: 10px; font-weight: 500;
+  color: #444; letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 4px;
+}
+.meta-val { font-size: 13px; color: var(--white); }
+.cover-links { text-align: right; }
+.cover-links a {
+  display: block; font-size: 12px; color: #444;
+  text-decoration: none; line-height: 2;
+  transition: color 0.2s;
+}
+.cover-links a:hover { color: var(--accent); }
+
+/* CONTAINER */
+.container {
+  max-width: 860px; margin: 0 auto;
+  padding: 72px 48px;
+}
+
+/* SECTION */
+.section { margin-bottom: 56px; }
+.section-head {
+  display: flex; align-items: center; gap: 14px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 28px;
+}
+.sec-num {
+  font-size: 11px; font-weight: 600;
+  color: var(--accent); letter-spacing: 0.1em;
+  text-transform: uppercase; min-width: 24px;
+}
+.sec-title {
+  font-size: 19px; font-weight: 600;
+  color: var(--gray-900); letter-spacing: -0.01em;
+}
+
+/* CARD */
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 36px 40px;
+}
+
+/* FIELD */
+.field-group { display: flex; flex-direction: column; gap: 22px; }
+.field {
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  gap: 0; align-items: start;
+}
+.field-label {
+  font-size: 13px; font-weight: 500;
+  color: var(--gray-500);
+  padding-top: 13px; padding-right: 20px;
+  line-height: 1.4;
+}
+.field-label small {
+  display: block; font-weight: 400;
+  font-size: 11px; color: var(--gray-300);
+  margin-top: 3px; line-height: 1.5;
+}
+.field-input {
+  background: var(--gray-50);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 15px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px; font-weight: 400;
+  color: var(--gray-900);
+  transition: border-color 0.18s, background 0.18s, box-shadow 0.18s;
+  outline: none; width: 100%; resize: none;
+}
+.field-input::placeholder { color: var(--gray-300); }
+.field-input:focus {
+  border-color: var(--accent);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgba(255,106,40,0.08);
+}
+textarea.field-input { min-height: 90px; line-height: 1.6; }
+select.field-input { cursor: pointer; }
+
+/* 2COL */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field-col { display: flex; flex-direction: column; gap: 7px; }
+.field-col-label {
+  font-size: 11px; font-weight: 500;
+  color: var(--gray-500); letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* CHECKBOXES */
+.check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.check-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 14px;
+  background: var(--gray-50);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer; font-size: 13px;
+  color: var(--gray-700); user-select: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+.check-item:hover { border-color: var(--accent); background: var(--accent-bg); }
+.check-item input[type="checkbox"] {
+  appearance: none; width: 16px; height: 16px;
+  border: 1.5px solid var(--gray-300);
+  border-radius: 4px; flex-shrink: 0;
+  position: relative; cursor: pointer;
+  transition: all 0.15s;
+}
+.check-item input[type="checkbox"]:checked {
+  background: var(--accent); border-color: var(--accent);
+}
+.check-item input[type="checkbox"]:checked::after {
+  content: '';
+  position: absolute; left: 4px; top: 1px;
+  width: 5px; height: 9px;
+  border: 2px solid white;
+  border-top: none; border-left: none;
+  transform: rotate(45deg);
+}
+
+/* RADIO CARDS */
+.radio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.radio-card {
+  display: flex; flex-direction: column; align-items: center;
+  text-align: center; padding: 16px 10px;
+  background: var(--gray-50); border: 1px solid var(--border);
+  border-radius: var(--radius-md); cursor: pointer;
+  gap: 6px; user-select: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+.radio-card:hover { border-color: var(--accent); background: var(--accent-bg); }
+.radio-card input[type="radio"] {
+  appearance: none; width: 16px; height: 16px;
+  border: 1.5px solid var(--gray-300);
+  border-radius: 50%; position: relative;
+  cursor: pointer; transition: all 0.15s;
+}
+.radio-card input[type="radio"]:checked { border-color: var(--accent); }
+.radio-card input[type="radio"]:checked::after {
+  content: '';
+  position: absolute; top: 3px; left: 3px;
+  width: 8px; height: 8px;
+  background: var(--accent); border-radius: 50%;
+}
+.radio-card:has(input:checked) {
+  border-color: var(--accent); background: var(--accent-bg);
+}
+.r-title { font-size: 13px; font-weight: 500; color: var(--gray-900); }
+.r-desc { font-size: 11px; color: var(--gray-500); line-height: 1.4; }
+
+/* SCALE */
+.scale-wrap { display: flex; flex-direction: column; gap: 14px; }
+.scale-row { display: flex; flex-direction: column; gap: 6px; }
+.scale-top {
+  display: flex; justify-content: space-between;
+  font-size: 12px;
+}
+.scale-name { color: var(--gray-500); }
+.scale-val { font-weight: 600; color: var(--accent); min-width: 20px; text-align: right; }
+input[type="range"] {
+  width: 100%; accent-color: var(--accent);
+  cursor: pointer; height: 4px;
+}
+
+/* INFO BOX */
+.info-box {
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  font-size: 13px; color: var(--gray-700);
+  line-height: 1.6; margin-bottom: 20px;
+}
+.info-box strong { color: var(--accent); }
+
+/* SUBMIT SECTION */
+.submit-wrap {
+  background: var(--black);
+  border-radius: var(--radius-xl);
+  padding: 48px;
+  display: flex; justify-content: space-between;
+  align-items: center; gap: 32px;
+  margin-top: 56px;
+}
+.submit-text h3 {
+  font-size: 22px; font-weight: 600;
+  color: var(--white); letter-spacing: -0.01em;
+  margin-bottom: 8px;
+}
+.submit-text p { font-size: 14px; color: #555; line-height: 1.6; }
+.btn-submit {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--accent); color: var(--white);
+  font-family: 'Inter', sans-serif;
+  font-size: 15px; font-weight: 600;
+  padding: 16px 32px; border-radius: var(--radius-md);
+  border: none; cursor: pointer; white-space: nowrap;
+  transition: transform 0.15s, opacity 0.15s;
+}
+.btn-submit:hover { opacity: 0.9; transform: translateY(-1px); }
+.btn-submit:active { transform: scale(0.99); }
+.btn-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+.btn-submit svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+/* SUCCESS */
+.success-screen {
+  display: none;
+  text-align: center; padding: 80px 40px;
+  background: var(--black);
+  border-radius: var(--radius-xl);
+  margin-top: 56px;
+}
+.success-icon {
+  width: 64px; height: 64px;
+  background: var(--accent); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 24px;
+}
+.success-screen h3 {
+  font-size: 24px; font-weight: 600;
+  color: var(--white); margin-bottom: 12px;
+}
+.success-screen p {
+  font-size: 15px; color: #555;
+  max-width: 400px; margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* FOOTER */
+.footer {
+  margin-top: 48px; padding-top: 28px;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.footer-brand { font-size: 13px; font-weight: 500; color: var(--gray-900); }
+.footer-brand span { color: var(--accent); }
+.footer-links { display: flex; gap: 20px; }
+.footer-links a {
+  font-size: 12px; color: var(--gray-400);
+  text-decoration: none; transition: color 0.15s;
+}
+.footer-links a:hover { color: var(--accent); }
+
+/* SEPARATOR */
+.sep { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+
+@media (max-width: 768px) {
+  .cover { padding: 32px 24px; }
+  .cover-meta { flex-wrap: wrap; gap: 20px; }
+  .cover-footer { flex-direction: column; gap: 24px; align-items: flex-start; }
+  .container { padding: 48px 20px; }
+  .card { padding: 24px 20px; }
+  .field { grid-template-columns: 1fr; }
+  .field-label { padding-top: 0; padding-right: 0; margin-bottom: 6px; }
+  .check-grid { grid-template-columns: 1fr; }
+  .radio-grid { grid-template-columns: 1fr 1fr; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .submit-wrap { flex-direction: column; text-align: center; padding: 32px 24px; }
+  .footer { flex-direction: column; gap: 16px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progress"></div>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-top">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 16 16" fill="none">
+          <rect x="2" y="2" width="5" height="5" rx="1" fill="white"/>
+          <rect x="9" y="2" width="5" height="5" rx="1" fill="white" opacity="0.45"/>
+          <rect x="2" y="9" width="5" height="5" rx="1" fill="white" opacity="0.45"/>
+          <rect x="9" y="9" width="5" height="5" rx="1" fill="white"/>
+        </svg>
+      </div>
+      <span class="brand-name">rtemdesign</span>
+    </div>
+    <div class="cover-pill">Дизайн-бриф 2025</div>
+  </div>
+
+  <div class="cover-body">
+    <div class="cover-eyebrow">Проєкт — ElectroEstate</div>
+    <h1 class="cover-h1">
+      Ребрендинг<br>
+      <strong>інтернет&#8209;магазину</strong><br>
+      електрообладнання
+    </h1>
+    <p class="cover-desc">
+      Заповніть бриф — і ми підготуємо точну пропозицію, таймлайн і дизайн під ваші реальні цілі.
+    </p>
+  </div>
+
+  <div class="cover-footer">
+    <div class="cover-meta">
+      <div class="meta-item">
+        <div class="meta-label">Дизайнер</div>
+        <div class="meta-val">Artem Kabanchuk</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Email</div>
+        <div class="meta-val">rtemstudio@gmail.com</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Версія</div>
+        <div class="meta-val">v1.0 — 2025</div>
+      </div>
+    </div>
+    <div class="cover-links">
+      <a href="https://www.rtemdesign.com" target="_blank">www.rtemdesign.com</a>
+      <a href="https://linkedin.com/in/artem-kabanchuk" target="_blank">linkedin.com/in/artem-kabanchuk</a>
+      <a href="https://instagram.com/rtem_design" target="_blank">@rtem_design</a>
+    </div>
+  </div>
+</div>
+
+<!-- FORM -->
+<form
+  id="brief-form"
+  action="https://formspree.io/f/mlgvajqa"
+  method="POST"
+  class="container"
+>
+  <!-- 01 КОНТАКТИ -->
+  <div class="section">
+    <div class="section-head">
+      <span class="sec-num">01</span>
+      <h2 class="sec-title">Контактна інформація</h2>
+    </div>
+    <div class="card">
+      <div class="grid-2" style="margin-bottom:18px">
+        <div class="field-col">
+          <div class="field-col-label">Ім'я та прізвище</div>
+          <input type="text" name="full_name" class="field-input" placeholder="Іван Петренко" required>
+        </div>
+        <div class="field-col">
+          <div class="field-col-label">Посада</div>
+          <input type="text" name="position" class="field-input" placeholder="Власник / Директор">
+        </div>
+      </div>
+      <div class="grid-2" style="margin-bottom:18px">
+        <div class="field-col">
+          <div class="field-col-label">Телефон</div>
+          <input type="tel" name="phone" class="field-input" placeholder="+380 96 333 88 88" required>
+        </div>
+        <div class="field-col">
+          <div class="field-col-label">Email</div>
+          <input type="email" name="email" class="field-input" placeholder="hello@electroestate.com.ua" required>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field-col">
+          <div class="field-col-label">Поточний сайт</div>
+          <input type="url" name="website" class="field-input" placeholder="https://electroestate.com.ua">
+        </div>
+        <div class="field-col">
+          <div class="field-col-label">Зручний месенджер</div>
+          <select name="messenger" class="field-input">
+            <option value="" disabled selected>Оберіть...</option>
+            <option>Telegram</option>
+            <option>WhatsApp</option>
+            <option>Viber</option>
+            <option>Email</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 БІЗ -->
+  <div class="section">
+    <div class="section-head">
+      <span class="sec-num">02</span>
+      <h2 class="sec-title">Про бізнес</h2>
+    </div>
+    <div class="card">
+      <div class="field-group">
+        <div class="field">
+          <div class="field-label">Назва компанії<small>Офіційна + бажана нова</small></div>
+          <input type="text" name="company_name" class="field-input" placeholder="ElectroEstate / нова назва якщо планується">
+        </div>
+        <div class="field">
+          <div class="field-label">Що і кому продаєте<small>Коротко про бізнес</small></div>
+          <textarea name="business_description" class="field-input" placeholder="Продаж електрообладнання оптом і в роздріб. Кабелі, автоматика, освітлення. Дніпро + доставка по Україні."></textarea>
+        </div>
+        <div class="field">
+          <div class="field-label">Кількість товарів<small>Приблизно SKU</small></div>
+          <select name="catalog_size" class="field-input">
+            <option value="" disabled selected>Оберіть діапазон...</option>
+            <option>До 500 SKU</option>
+            <option>500 — 2,000 SKU</option>
+            <option>2,000 — 5,000 SKU</option>
+            <option>5,000 — 10,000 SKU</option>
+            <option>Понад 10,000 SKU</option>
+          </select>
+        </div>
+        <div class="field">
+          <div class="field-label">Основні категорії<small>Перелічіть ключові групи</small></div>
+          <textarea name="categories" class="field-input" placeholder="Кабелі та дроти, автоматичні вимикачі, світильники, розетки, монтажні коробки, заземлення, ДБЖ..."></textarea>
+        </div>
+        <div class="field">
+          <div class="field-label">Хто ваш покупець</div>
+          <div class="check-grid">
+            <label class="check-item"><input type="checkbox" name="audience[]" value="Приватні особи (B2C)"> Приватні особи (B2C)</label>
+            <label class="check-item"><input type="checkbox" name="audience[]" value="Електрики та майстри"> Електрики та майстри</label>
+            <label class="check-item"><input type="checkbox" name="audience[]" value="Будівельні компанії"> Будівельні компанії</label>
+            <label class="check-item"><input type="checkbox" name="audience[]" value="Дрібний опт (ФОП)"> Дрібний опт (ФОП)</label>
+            <label class="check-item"><input type="checkbox" name="audience[]" value="Великий опт (юр. особи)"> Великий опт (юр. особи)</label>
+            <label class="check-item"><input type="checkbox" name="audience[]" value="Проєктні організації"> Проєктні організації</label>
+          </div>
+        </div>
+        <div class="field">
+          <div class="field-label">Географія продажів</div>
+          <div class="check-grid">
+            <label class="check-item"><input type="checkbox" name="geography[]" value="Дніпро (самовивіз)"> Дніпро (самовивіз)</label>
+            <label class="check-item"><input type="checkbox" name="geography[]" value="Вся Україна"> Вся Україна (НП, УП)</label>
+            <label class="check-item"><input type="checkbox" name="geography[]" value="Онлайн-оплата"> Онлайн-оплата</label>
+            <label class="check-item"><input type="checkbox" name="geography[]" value="Накладений платіж"> Накладений платіж</label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 ЦІЛІ -->
+  <div class="section">
+    <div class="section-head">
+      <span class="sec-num">03</span>
+      <h2 class="sec-title">Цілі проєкту</h2>
+    </div>
+    <div class="card">
+      <div class="field-group">
+        <div class="field">
+          <div class="field-label">Навіщо ребрендинг<small>Основна причина</small></div>
+          <div class="check-grid">
+            <label class="check-item"><input type="checkbox" name="reason[]" value="Застарілий вигляд"> Застарілий вигляд сайту</label>
+            <label class="check-item"><input type="checkbox" name="reason[]" value="Збільшити конверсію"> Хочу збільшити конверсію</label>
+            <label class="check-item"><input type="checkbox" name="reason[]" value="Клієнти не довіряють"> Клієнти не довіряють сайту</label>
+            <label class="check-item"><input type="checkbox" name="reason[]" value="Потрібна адмінка"> Потрібна зручна адмінка</label>
+            <label class="check-item"><input type="checkbox" name="reason[]" value="Поганий SEO"> Поганий SEO / мало трафіку</label>
+            <label class="check-item"><input type="checkbox" name="reason[]" value="Масштаб"> Виросли і хочемо масштаб</label>
+          </div>
+        </div>
+        <div class="field">
+          <div class="field-label">Результат через 6 міс.<small>Одним реченням — що є успіхом</small></div>
+          <textarea name="goal_result" class="field-input" placeholder="Наприклад: новий сайт генерує 50+ замовлень на місяць, а я можу сам додавати товари за 2 хвилини"></textarea>
+        </div>
+        <div class="field">
+          <div class="field-label">Перше враження сайту</div>
+          <div class="radio-grid">
+            <label class="radio-card"><input type="radio" name="site_feel" value="Довіра"><span class="r-title">Довіра</span><span class="r-desc">Серйозна компанія</span></label>
+            <label class="radio-card"><input type="radio" name="site_feel" value="Преміальність"><span class="r-title">Преміальність</span><span class="r-desc">Якість вища за ринок</span></label>
+            <label class="radio-card"><input type="radio" name="site_feel" value="Простота"><span class="r-title">Простота</span><span class="r-desc">Знайшов — купив за 30 сек</span></label>
+            <label class="radio-card"><input type="radio" name="site_feel" value="Експертність"><span class="r-title">Експертність</span><span class="r-desc">Знають своє діло</span></label>
+            <label class="radio-card"><input type="radio" name="site_feel" value="Масштаб"><span class="r-title">Масштаб</span><span class="r-desc">Великий серйозний гравець</span></label>
+            <label class="radio-card"><input type="radio" name="site_feel" value="Технологічність"><span class="r-title">Технологічність</span><span class="r-desc">Сучасно і по-новому</span></label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 04 ДИЗАЙН -->
+  <div class="section">
+    <div class="section-head">
+      <span class="sec-num">04</span>
+      <h2 class="sec-title">Дизайн і стиль</h2>
+    </div>
+    <div class="info-box"><strong>Концепція rtemdesign:</strong> чистий мінімалізм у стилі Apple — багато білого простору, чітка типографіка, один акцент-колір. Виглядає дорожче за конкурентів.</div>
+    <div class="card">
+      <div class="field-group">
+        <div class="field">
+          <div class="field-label">Поточний фірмовий стиль</div>
+          <div class="radio-grid">
+            <label class="radio-card"><input type="radio" name="brand_status" value="Нічого немає"><span class="r-title">Нічого немає</span><span class="r-desc">Робимо з нуля</span></label>
+            <label class="radio-card"><input type="radio" name="brand_status" value="Є частково"><span class="r-title">Є частково</span><span class="r-desc">Логотип або кольори</span></label>
+            <label class="radio-card"><input type="radio" name="brand_status" value="Є повний стиль"><span class="r-title">Є повний стиль</span><span class="r-desc">Хочу оновити</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <div class="field-label">Колірні уподобання<small>Що подобається / що не хочете</small></div>
+          <textarea name="color_preferences" class="field-input" placeholder="Наприклад: подобається темно-синій як у Schneider Electric. Не хочу червоний — він у конкурентів."></textarea>
+        </div>
+        <div class="field">
+          <div class="field-label">Сайти, що подобаються<small>Не обов'язково з вашої ніші</small></div>
+          <textarea name="liked_sites" class="field-input" placeholder="apple.com, linear.app, vercel.com — будь-які, що викликають правильне відчуття"></textarea>
+        </div>
+        <div class="field">
+          <div class="field-label">Конкуренти<small>Для аналізу ринку</small></div>
+          <textarea name="competitors" class="field-input" placeholder="electrolend.com.ua, global-electro.com.ua, luxelectro.com.ua, torus-stroi.ua"></textarea>
+        </div>
+        <div class="field">
+          <div class="field-label">Що не подобається в поточному сайті</div>
+          <textarea name="current_site_problems" class="field-input" placeholder="Шаблонний вигляд, відсутність бренду, важка навігація, погано виглядає на телефоні..."></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 05 ФУНКЦІОНАЛ -->
+  <div class="section">
+    <div class="section-head">
+      <span class="sec-num">05</span>
+      <h2 class="sec-title">Функціонал сайту</h2>
+    </div>
+    <div class="card">
+      <div class="field-group">
+        <div class="field">
+          <div class="field-label">Обов'язковий функціонал</div>
+          <div class="check-grid">
+            <label class="check-item"><input type="checkbox" name="features[]" value="Каталог з фільтрами" checked> Каталог з фільтрами</label>
+            <label class="check-item"><input type="checkbox" name="features[]" value="Картка товару" checked> Картка товару</label>
+            <label class="check-item"><input type="checkbox" name="features[]" value="Кошик і замовлення" checked> Кошик і замовлення</label>
+            <label class="check-item"><input type="checkbox" name="features[]" value="Адмінпанель CMS" checked> Адмінпанель CMS</label>
+            <label class="check-item"><input type="checkbox" name="features[]" value="Управління банерами" checked> Управління банерами</label>
+            <label class="check-item"><input type="checkbox" name="features[]" value="Мобільна версія" checked> Мобільна версія</label>
+            <label class="check-item"><input type="checkbox" name="features[]" value="Особистий кабінет"> Особистий кабінет</label>
+            <label class="check-item"><input type="checkbox" name="features[]" value="Пошук по каталогу"> Пошук по каталогу</label>
+            <label class="check-item"><input type="checkbox" name="features[]" value="Порівняння товарів"> Порівняння товарів</label>
+            <label class="check-item"><input type="checkbox" name="features[]" value="Список бажань"> Список бажань</label>
+            <label class="check-item"><input type="checkbox" name="features[]" value="Відгуки на товари"> Відгуки на товари</label>
+            <label class="check-item"><input type="checkbox" name="features[]" value="Оптові прайс-листи"> Оптові прайс-листи</label>
+          </div>
+        </div>
+        <div class="field">
+          <div class="field-label">Оплата</div>
+          <div class="check-grid">
+            <label class="check-item"><input type="checkbox" name="payment[]" value="LiqPay"> LiqPay</label>
+            <label class="check-item"><input type="checkbox" name="payment[]" value="Monobank"> Monobank (Монопей)</label>
+            <label class="check-item"><input type="checkbox" name="payment[]" value="PrivatBank/Portmone"> PrivatBank / Portmone</label>
+            <label class="check-item"><input type="checkbox" name="payment[]" value="Накладений платіж"> Накладений платіж</label>
+            <label class="check-item"><input type="checkbox" name="payment[]" value="Безготівковий рахунок"> Безготівковий (рахунок)</label>
+            <label class="check-item"><input type="checkbox" name="payment[]" value="Готівка при самовивозі"> Готівка при самовивозі</label>
+          </div>
+        </div>
+        <div class="field">
+          <div class="field-label">Доставка</div>
+          <div class="check-grid">
+            <label class="check-item"><input type="checkbox" name="delivery[]" value="Нова Пошта"> Нова Пошта</label>
+            <label class="check-item"><input type="checkbox" name="delivery[]" value="Укрпошта"> Укрпошта</label>
+            <label class="check-item"><input type="checkbox" name="delivery[]" value="Meest"> Meest</label>
+            <label class="check-item"><input type="checkbox" name="delivery[]" value="Самовивіз Дніпро"> Самовивіз (Дніпро)</label>
+            <label class="check-item"><input type="checkbox" name="delivery[]" value="Кур'єр по місту"> Кур'єр по місту</label>
+          </div>
+        </div>
+        <div class="field">
+          <div class="field-label">Адмінка — важливо<small>Хто і як часто буде керувати</small></div>
+          <textarea name="admin_needs" class="field-input" placeholder="Наприклад: менеджер щодня додає товари через CSV імпорт. Власник сам змінює банери та акції. Треба просто, без технічних знань."></textarea>
+        </div>
+        <div class="field">
+          <div class="field-label">Інтеграції</div>
+          <div class="check-grid">
+            <label class="check-item"><input type="checkbox" name="integrations[]" value="Google Analytics 4"> Google Analytics 4</label>
+            <label class="check-item"><input type="checkbox" name="integrations[]" value="Google Search Console"> Google Search Console</label>
+            <label class="check-item"><input type="checkbox" name="integrations[]" value="Google Merchant Center"> Google Merchant Center</label>
+            <label class="check-item"><input type="checkbox" name="integrations[]" value="Meta Pixel"> Meta Pixel (Facebook)</label>
+            <label class="check-item"><input type="checkbox" name="integrations[]" value="Rozetka/Prom.ua"> Rozetka / Prom.ua</label>
+            <label class="check-item"><input type="checkbox" name="integrations[]" value="1C/МойСклад"> 1C / МойСклад</label>
+            <label class="check-item"><input type="checkbox" name="integrations[]" value="CRM система"> CRM система</label>
+            <label class="check-item"><input type="checkbox" name="integrations[]" value="Telegram-бот"> Telegram-бот (замовлення)</label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 06 КОНТЕНТ -->
+  <div class="section">
+    <div class="section-head">
+      <span class="sec-num">06</span>
+      <h2 class="sec-title">Контент і матеріали</h2>
+    </div>
+    <div class="card">
+      <div class="field-group">
+        <div class="field">
+          <div class="field-label">Фото товарів</div>
+          <div class="radio-grid">
+            <label class="radio-card"><input type="radio" name="photos" value="Є якісні фото"><span class="r-title">Є якісні фото</span><span class="r-desc">Надам файли</span></label>
+            <label class="radio-card"><input type="radio" name="photos" value="Є частково"><span class="r-title">Є частково</span><span class="r-desc">Потрібна допомога</span></label>
+            <label class="radio-card"><input type="radio" name="photos" value="Немає"><span class="r-title">Немає</span><span class="r-desc">Беремо у постачальників</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <div class="field-label">Тексти та описи</div>
+          <div class="radio-grid">
+            <label class="radio-card"><input type="radio" name="texts" value="Маю готові тексти"><span class="r-title">Маю готові тексти</span><span class="r-desc">Передам файли</span></label>
+            <label class="radio-card"><input type="radio" name="texts" value="Потрібна допомога"><span class="r-title">Потрібна допомога</span><span class="r-desc">Хочу SEO-тексти</span></label>
+            <label class="radio-card"><input type="radio" name="texts" value="AI-генерація ок"><span class="r-title">AI-генерація ок</span><span class="r-desc">Потім доопрацюю</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <div class="field-label">База товарів<small>Формат наявних даних</small></div>
+          <div class="check-grid">
+            <label class="check-item"><input type="checkbox" name="catalog_format[]" value="Excel/CSV"> Excel / CSV файл</label>
+            <label class="check-item"><input type="checkbox" name="catalog_format[]" value="OpenCart export"> Експорт з OpenCart</label>
+            <label class="check-item"><input type="checkbox" name="catalog_format[]" value="1C"> 1C / облікова система</label>
+            <label class="check-item"><input type="checkbox" name="catalog_format[]" value="XML фід"> XML / фід постачальника</label>
+            <label class="check-item"><input type="checkbox" name="catalog_format[]" value="Вручну"> Руками (треба заносити)</label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 07 БЮДЖЕТ -->
+  <div class="section">
+    <div class="section-head">
+      <span class="sec-num">07</span>
+      <h2 class="sec-title">Бюджет і терміни</h2>
+    </div>
+    <div class="card">
+      <div class="field-group">
+        <div class="field">
+          <div class="field-label">Бюджет на проєкт</div>
+          <div class="radio-grid">
+            <label class="radio-card"><input type="radio" name="budget" value="$1,500–3,000"><span class="r-title">$1,500–3,000</span><span class="r-desc">Мінімальний запуск</span></label>
+            <label class="radio-card"><input type="radio" name="budget" value="$3,000–6,000"><span class="r-title">$3,000–6,000</span><span class="r-desc">Повний проєкт</span></label>
+            <label class="radio-card"><input type="radio" name="budget" value="$6,000–10,000"><span class="r-title">$6,000–10,000</span><span class="r-desc">Преміум реалізація</span></label>
+            <label class="radio-card"><input type="radio" name="budget" value="$10,000+"><span class="r-title">$10,000+</span><span class="r-desc">Комплексний проєкт</span></label>
+            <label class="radio-card"><input type="radio" name="budget" value="Обговоримо"><span class="r-title">Обговоримо</span><span class="r-desc">Хочу спочатку КП</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <div class="field-label">Дедлайн запуску</div>
+          <div class="radio-grid">
+            <label class="radio-card"><input type="radio" name="deadline" value="1–2 місяці"><span class="r-title">1–2 місяці</span><span class="r-desc">Терміново</span></label>
+            <label class="radio-card"><input type="radio" name="deadline" value="2–3 місяці"><span class="r-title">2–3 місяці</span><span class="r-desc">Стандартно</span></label>
+            <label class="radio-card"><input type="radio" name="deadline" value="3–4 місяці"><span class="r-title">3–4 місяці</span><span class="r-desc">Без поспіху</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <div class="field-label">Пріоритети<small>Від 1 до 10</small></div>
+          <div class="scale-wrap">
+            <div class="scale-row">
+              <div class="scale-top"><span class="scale-name">Дизайн і брендинг</span><span class="scale-val" id="v1">8</span></div>
+              <input type="range" name="priority_design" min="1" max="10" value="8" oninput="document.getElementById('v1').textContent=this.value">
+            </div>
+            <div class="scale-row">
+              <div class="scale-top"><span class="scale-name">Зручна адмінка / CMS</span><span class="scale-val" id="v2">9</span></div>
+              <input type="range" name="priority_cms" min="1" max="10" value="9" oninput="document.getElementById('v2').textContent=this.value">
+            </div>
+            <div class="scale-row">
+              <div class="scale-top"><span class="scale-name">SEO оптимізація</span><span class="scale-val" id="v3">7</span></div>
+              <input type="range" name="priority_seo" min="1" max="10" value="7" oninput="document.getElementById('v3').textContent=this.value">
+            </div>
+            <div class="scale-row">
+              <div class="scale-top"><span class="scale-name">Google Ads / реклама</span><span class="scale-val" id="v4">6</span></div>
+              <input type="range" name="priority_ads" min="1" max="10" value="6" oninput="document.getElementById('v4').textContent=this.value">
+            </div>
+            <div class="scale-row">
+              <div class="scale-top"><span class="scale-name">Швидкість запуску</span><span class="scale-val" id="v5">7</span></div>
+              <input type="range" name="priority_speed" min="1" max="10" value="7" oninput="document.getElementById('v5').textContent=this.value">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 08 ДОДАТКОВО -->
+  <div class="section">
+    <div class="section-head">
+      <span class="sec-num">08</span>
+      <h2 class="sec-title">Додаткові питання</h2>
+    </div>
+    <div class="card">
+      <div class="field-group">
+        <div class="field">
+          <div class="field-label">Поточна реклама<small>Google Ads, Meta тощо</small></div>
+          <textarea name="current_ads" class="field-input" placeholder="Так / ні. Якщо так — який місячний бюджет і яка поточна ефективність?"></textarea>
+        </div>
+        <div class="field">
+          <div class="field-label">Що зупиняло раніше<small>Ціна, час, недовіра...</small></div>
+          <textarea name="blockers" class="field-input" placeholder="Чесний коментар допоможе краще підготувати пропозицію"></textarea>
+        </div>
+        <div class="field">
+          <div class="field-label">Підтримка після запуску</div>
+          <div class="check-grid">
+            <label class="check-item"><input type="checkbox" name="support[]" value="Технічна підтримка"> Технічна підтримка (щомісяць)</label>
+            <label class="check-item"><input type="checkbox" name="support[]" value="SEO-просування"> SEO-просування (щомісяць)</label>
+            <label class="check-item"><input type="checkbox" name="support[]" value="Ведення Google Ads"> Ведення Google Ads</label>
+            <label class="check-item"><input type="checkbox" name="support[]" value="Додавання товарів"> Додавання нових товарів</label>
+            <label class="check-item"><input type="checkbox" name="support[]" value="Самостійно"> Ні, далі самостійно</label>
+          </div>
+        </div>
+        <div class="field">
+          <div class="field-label">Коментарі<small>Все що важливо і не запитали</small></div>
+          <textarea name="comments" class="field-input" style="min-height:110px" placeholder="Специфіка бізнесу, побажання, питання про процес..."></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS -->
+  <div class="success-screen" id="success-screen">
+    <div class="success-icon">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+        <path d="M6 14L11.5 19.5L22 9" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h3>Бриф отримано!</h3>
+    <p>Зв'яжемося протягом 24 годин і підготуємо детальну пропозицію з таймлайном і кошторисом.</p>
+  </div>
+
+  <!-- SUBMIT -->
+  <div class="submit-wrap" id="submit-wrap">
+    <div class="submit-text">
+      <h3>Готові відправити бриф?</h3>
+      <p>Після отримання зв'яжемося протягом 24 годин і підготуємо комерційну пропозицію з таймлайном і кошторисом.</p>
+    </div>
+    <button type="submit" class="btn-submit" id="submit-btn">
+      <span id="btn-text">Відправити бриф</span>
+      <svg viewBox="0 0 18 18" fill="none">
+        <path d="M3.75 9H14.25M9.75 4.5L14.25 9L9.75 13.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-brand">rtem<span>design</span> — Premium UI/UX</div>
+    <div class="footer-links">
+      <a href="https://www.rtemdesign.com" target="_blank">Portfolio</a>
+      <a href="https://linkedin.com/in/artem-kabanchuk" target="_blank">LinkedIn</a>
+      <a href="https://instagram.com/rtem_design" target="_blank">Instagram</a>
+      <a href="mailto:rtemstudio@gmail.com">Email</a>
+    </div>
+  </div>
+
+</form>
+
+<script>
+  // Progress bar
+  const bar = document.getElementById('progress');
+  window.addEventListener('scroll', () => {
+    const st = document.documentElement.scrollTop;
+    const sh = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (sh > 0 ? (st / sh) * 100 : 0) + '%';
+  });
+
+  // Formspree async submit
+  document.getElementById('brief-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submit-btn');
+    const txt = document.getElementById('btn-text');
+    btn.disabled = true;
+    txt.textContent = 'Відправляємо...';
+    try {
+      const res = await fetch(this.action, {
+        method: 'POST',
+        body: new FormData(this),
+        headers: { 'Accept': 'application/json' }
+      });
+      if (res.ok) {
+        document.getElementById('submit-wrap').style.display = 'none';
+        const sc = document.getElementById('success-screen');
+        sc.style.display = 'block';
+        sc.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        txt.textContent = 'Помилка — спробуй ще раз';
+        btn.disabled = false;
+        btn.style.background = '#c0392b';
+      }
+    } catch {
+      txt.textContent = "Немає з'єднання";
+      btn.disabled = false;
+    }
+  });
+</script>
+
+</body>
+</html>
